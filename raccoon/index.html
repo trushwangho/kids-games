@@ -36,9 +36,17 @@ body{
 .hud p{font-size:.78rem;color:#8b8781;letter-spacing:.01em}
 .hud .spacer{flex:1}
 .iconbtn{
-  width:40px;height:40px;border-radius:13px;border:1px solid rgba(255,255,255,.09);
+  width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.09);
   background:rgba(255,255,255,.045);display:grid;place-items:center;color:#a7a29b;
 }
+.iconbtn svg{width:24px;height:24px}
+.stars{
+  display:inline-flex;align-items:center;gap:5px;padding:.35em .75em;border-radius:999px;
+  background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.3);
+  font-size:.95rem;font-weight:800;color:#ffd166;
+}
+.stars.bump{animation:starBump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes starBump{0%,100%{transform:scale(1)}40%{transform:scale(1.3)}}
 .iconbtn:active{background:rgba(255,255,255,.11)}
 .badge{
   font-size:.68rem;font-weight:700;letter-spacing:.02em;padding:.24em .6em;border-radius:999px;
@@ -59,7 +67,7 @@ body{
   position:absolute;left:50%;top:8%;transform:translateX(-50%) translateY(-6px);
   background:rgba(18,20,25,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(255,255,255,.12);border-radius:14px;
-  padding:.5em .9em;font-size:.85rem;color:#f0ece6;white-space:nowrap;
+  padding:.6em 1.05em;font-size:1.02rem;font-weight:600;color:#f0ece6;white-space:nowrap;
   opacity:0;transition:opacity .3s ease,transform .3s ease;pointer-events:none;
 }
 .callout.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -95,9 +103,9 @@ body{
 /* ── 상태 바 ──────────────────────────── */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;padding:0 4px}
 .bar{display:flex;align-items:center;gap:9px}
-.bar .lbl{font-size:.79rem;color:#8b8781;width:3em;flex:0 0 auto;letter-spacing:.01em}
+.bar .lbl{font-size:.88rem;font-weight:600;color:#a09a93;width:4.4em;flex:0 0 auto;letter-spacing:.01em}
 .bar .track{
-  flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.075);overflow:hidden;
+  flex:1;height:11px;border-radius:999px;background:rgba(255,255,255,.075);overflow:hidden;
   box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
 }
 .bar .track i{display:block;height:100%;border-radius:999px;transition:width .45s cubic-bezier(.4,0,.2,1)}
@@ -128,22 +136,23 @@ body{
 
 /* ── 액션 독 ──────────────────────────── */
 .dock{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
-  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);
-  border-radius:20px;padding:10px 9px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.085);
+  border-radius:24px;padding:12px;
 }
 .act{
-  display:flex;flex-direction:column;align-items:center;gap:5px;
-  padding:.7em .2em .55em;border-radius:14px;border:none;background:transparent;
-  color:#c8c3bc;font:inherit;font-size:.75rem;letter-spacing:.01em;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:84px;padding:.9em .3em .8em;border-radius:18px;border:none;
+  background:rgba(255,255,255,.05);
+  color:#dcd7d0;font:inherit;font-size:.95rem;font-weight:700;letter-spacing:.01em;
   transition:background .15s,transform .1s;position:relative;
 }
-.act:active{background:rgba(255,255,255,.1);transform:scale(.95)}
-.act svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.act.alert{color:#ffc98a}
+.act:active{background:rgba(255,255,255,.16);transform:scale(.94)}
+.act svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act.alert{color:#ffcf94;background:rgba(255,168,92,.14)}
 .act.alert::after{
-  content:"";position:absolute;top:6px;right:calc(50% - 18px);width:7px;height:7px;border-radius:50%;
-  background:#ff8a5c;box-shadow:0 0 10px rgba(255,138,92,.9);animation:pulse 1.2s ease-in-out infinite;
+  content:"";position:absolute;top:10px;right:12px;width:11px;height:11px;border-radius:50%;
+  background:#ff8a5c;box-shadow:0 0 12px rgba(255,138,92,.9);animation:pulse 1.2s ease-in-out infinite;
 }
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
 .act[disabled]{opacity:.32}
@@ -170,16 +179,17 @@ body{
 .panel p b{color:#ffd9a8;font-weight:600}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .choice{
-  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);border-radius:18px;
-  padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
-  color:#e9e6e1;font:inherit;font-size:.9rem;font-weight:600;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.055);border-radius:22px;
+  padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:#e9e6e1;font:inherit;font-size:1.08rem;font-weight:700;
 }
-.choice small{font-size:.72rem;color:#8b8781;font-weight:400}
-.choice:active{background:rgba(255,255,255,.12)}
-.choice svg{width:38px;height:38px;stroke:#e0b58a;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.row{display:flex;gap:10px;margin-top:12px}
+.choice small{font-size:.82rem;color:#95908a;font-weight:400}
+.choice:active{background:rgba(255,255,255,.16);transform:scale(.97)}
+.choice svg{width:50px;height:50px;stroke:#e0b58a;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.choice[disabled]{opacity:.4}
+.row{display:flex;gap:10px;margin-top:14px}
 .btn{
-  flex:1;padding:.95em 1em;border-radius:15px;border:none;font:inherit;font-size:.93rem;font-weight:700;
+  flex:1;padding:1.15em 1em;border-radius:18px;border:none;font:inherit;font-size:1.06rem;font-weight:800;
   background:#e8845c;color:#1a1207;
 }
 .btn.ghost{background:rgba(255,255,255,.075);color:#c8c3bc;font-weight:600}
@@ -191,19 +201,26 @@ body{
 }
 .gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gbtn{
-  padding:1.35em 1em;border-radius:18px;border:1px solid rgba(255,255,255,.1);
-  background:rgba(255,255,255,.05);color:#e9e6e1;font:inherit;font-size:1rem;font-weight:700;
+  padding:2em 1em;border-radius:22px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.06);color:#e9e6e1;font:inherit;font-size:1.35rem;font-weight:800;
 }
-.gbtn:active{background:rgba(255,255,255,.14)}
+.gbtn:active{background:rgba(255,255,255,.18);transform:scale(.97)}
+.statgrid{display:flex;flex-direction:column;gap:2px}
+.srow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.85em .2em;border-bottom:1px solid rgba(255,255,255,.06);font-size:.98rem;
+}
+.srow span{color:#95908a}
+.srow b{color:#f0ece6;font-weight:700}
 .pips{display:flex;gap:6px;justify-content:center;margin:.4rem 0 1rem}
 .pips i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .25s}
 .pips i.w{background:#5cc0a8}
 .pips i.l{background:#e05a5a}
 
 /* 컵 게임 */
-.cups{position:relative;height:104px;margin-bottom:12px}
+.cups{position:relative;height:132px;margin-bottom:14px}
 .cup{
-  position:absolute;top:0;left:0;width:30%;height:96px;border:none;padding:0;
+  position:absolute;top:0;left:0;width:30%;height:124px;border:none;padding:0;
   background:transparent;-webkit-appearance:none;appearance:none;
   transition:transform .34s cubic-bezier(.4,0,.2,1);
 }
@@ -225,7 +242,7 @@ body{
 /* 따라 하기 */
 .pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .pad{
-  height:76px;border-radius:18px;border:1px solid rgba(255,255,255,.1);
+  height:100px;border-radius:22px;border:1px solid rgba(255,255,255,.1);
   background:rgba(255,255,255,.05);transition:background .12s,transform .12s,box-shadow .12s;
 }
 .pad[data-i="0"].lit{background:#f0a45c;box-shadow:0 0 26px rgba(240,164,92,.6)}
@@ -237,9 +254,9 @@ body{
 
 /* 빠르게 잡기 */
 .quick{
-  width:100%;height:132px;border-radius:22px;border:none;font:inherit;
-  font-size:1.35rem;font-weight:800;color:#c8c3bc;background:rgba(255,255,255,.06);
-  transition:background .1s,color .1s;margin-bottom:12px;
+  width:100%;height:176px;border-radius:26px;border:none;font:inherit;
+  font-size:1.8rem;font-weight:800;color:#c8c3bc;background:rgba(255,255,255,.06);
+  transition:background .1s,color .1s;margin-bottom:14px;
 }
 .quick.go{background:#5cc0a8;color:#0d2620}
 .quick.bad{background:#e05a5a;color:#2a0d0d}
@@ -316,6 +333,10 @@ body{
       <p id="psub">알 · 1세대</p>
     </div>
     <div class="spacer"></div>
+    <span class="stars" id="stars">
+      <svg width="17" height="17" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.2 6.1L12 16.9 6.5 19.8l1.2-6.1L3.2 9.4l6.1-.8Z" fill="#ffd166"/></svg>
+      <b id="starCount">0</b>
+    </span>
     <span class="badge" id="sickBadge">아픔</span>
     <button class="iconbtn" id="btnSound" aria-label="소리">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -358,6 +379,12 @@ body{
         <radialGradient id="gMask" cx=".5" cy=".4" r=".7">
           <stop offset="0" stop-color="#2e323a"/><stop offset="1" stop-color="#15171b"/>
         </radialGradient>
+        <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a83c"/>
+        </linearGradient>
+        <linearGradient id="gPot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9784f"/><stop offset="1" stop-color="#8f4f30"/>
+        </linearGradient>
         <linearGradient id="gPoop" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#8a6a45"/><stop offset="1" stop-color="#54402a"/>
         </linearGradient>
@@ -417,6 +444,30 @@ body{
       </g>
       <!-- 창빛 -->
       <path id="lightPool" d="M258 220 L368 220 L398 300 L232 300 Z" fill="url(#gLamp)" opacity="0"/>
+
+      <!-- 자라면서 하나씩 늘어나는 방 물건 -->
+      <g id="roomStuff">
+        <g class="room" data-r="cushion" style="display:none">
+          <ellipse cx="52" cy="272" rx="42" ry="11" fill="#000" opacity=".22"/>
+          <rect x="14" y="248" width="76" height="26" rx="12" fill="#5b6f8f"/>
+          <rect x="20" y="244" width="64" height="20" rx="10" fill="#7189ad"/>
+          <path d="M28 254 h48" stroke="#93a8c7" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g class="room" data-r="plant" style="display:none">
+          <ellipse cx="356" cy="286" rx="30" ry="8" fill="#000" opacity=".22"/>
+          <path d="M340 252 h32 l-4 32 h-24 Z" fill="url(#gPot)"/>
+          <rect x="337" y="246" width="38" height="9" rx="4" fill="#d08a5e"/>
+          <path d="M356 246 C356 226 342 218 336 226 C332 232 342 244 356 246 Z" fill="#5a9c5e"/>
+          <path d="M356 246 C356 222 372 214 378 224 C382 232 370 244 356 246 Z" fill="#6db373"/>
+          <path d="M356 246 C356 232 358 222 362 214" stroke="#4a8450" stroke-width="2" fill="none"/>
+        </g>
+        <g class="room" data-r="frame" style="display:none">
+          <rect x="46" y="60" width="76" height="60" rx="4" fill="#8a6a48"/>
+          <rect x="52" y="66" width="64" height="48" rx="2" fill="#cfe0ea"/>
+          <circle cx="72" cy="82" r="7" fill="#ffe08a"/>
+          <path d="M52 106 L70 88 L84 102 L96 92 L116 110 L116 114 L52 114 Z" fill="#7fa87f"/>
+        </g>
+      </g>
 
       <!-- 잠자리 매트 -->
       <g id="mat">
@@ -502,6 +553,31 @@ body{
               <line x1="74" y1="106" x2="34" y2="98"/><line x1="73" y1="112" x2="32" y2="112"/><line x1="74" y1="118" x2="36" y2="129"/>
               <line x1="126" y1="106" x2="166" y2="98"/><line x1="127" y1="112" x2="168" y2="112"/><line x1="126" y1="118" x2="164" y2="129"/>
             </g>
+            <!-- 쓰고 있는 모자 -->
+            <g id="hatSlot" transform="translate(0,-10)">
+              <g class="hatItem" data-h="crown" style="display:none">
+                <path d="M64 26 L68 2 L82 15 L100 -3 L118 15 L132 2 L136 26 Z" fill="url(#gGold)" stroke="#a97a1e" stroke-width="1.6" stroke-linejoin="round"/>
+                <rect x="63" y="24" width="74" height="9" rx="4" fill="url(#gGold)" stroke="#a97a1e" stroke-width="1.4"/>
+                <circle cx="82" cy="18" r="3.4" fill="#e0556e"/><circle cx="100" cy="10" r="4" fill="#5fbfe0"/><circle cx="118" cy="18" r="3.4" fill="#6fd08a"/>
+              </g>
+              <g class="hatItem" data-h="pirate" style="display:none">
+                <path d="M52 26 C56 -2 144 -2 148 26 Z" fill="#2b2f36"/>
+                <path d="M46 26 C46 16 154 16 154 26 C154 32 46 32 46 26 Z" fill="#20242a"/>
+                <circle cx="100" cy="12" r="7" fill="#efe9dd"/>
+                <circle cx="97" cy="11" r="1.7" fill="#20242a"/><circle cx="103" cy="11" r="1.7" fill="#20242a"/>
+                <path d="M94 17 h12 v2.4 h-12 Z" fill="#efe9dd"/>
+              </g>
+              <g class="hatItem" data-h="dino" style="display:none">
+                <path d="M70 28 L76 8 L86 26 Z" fill="#5fb96a" stroke="#3d8a48" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M90 26 L100 -2 L112 24 Z" fill="#6fce7b" stroke="#3d8a48" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M116 26 L126 8 L132 28 Z" fill="#5fb96a" stroke="#3d8a48" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <g class="hatItem" data-h="party" style="display:none">
+                <path d="M78 30 L100 -14 L122 30 Z" fill="#e05a8c" stroke="#a83566" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M86 14 L114 14 M82 22 L118 22" stroke="#ffe08a" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="100" cy="-16" r="7" fill="#ffe08a"/>
+              </g>
+            </g>
             <!-- 아플 때 땀 -->
             <g class="sweat" id="sweat">
               <path d="M30 44 C30 44 22 55 22 60 a8 8 0 0 0 16 0 C38 55 30 44 30 44 Z" fill="#8fc9ea" opacity=".9"/>
@@ -563,10 +639,10 @@ body{
 
   <div class="stats">
     <div class="bar" data-k="hunger"><span class="lbl">배고픔</span><div class="track"><i id="bHunger"></i></div></div>
-    <div class="bar" data-k="happy"><span class="lbl">행복</span><div class="track"><i id="bHappy"></i></div></div>
-    <div class="bar" data-k="clean"><span class="lbl">청결</span><div class="track"><i id="bClean"></i></div></div>
-    <div class="bar" data-k="disc"><span class="lbl">버릇</span><div class="track"><i id="bDisc"></i></div></div>
-    <div class="bar wide" data-k="bond"><span class="lbl">친밀도</span><div class="track"><i id="bBond"></i></div><span class="tier" id="bondTier">낯가림</span></div>
+    <div class="bar" data-k="happy"><span class="lbl">기분</span><div class="track"><i id="bHappy"></i></div></div>
+    <div class="bar" data-k="clean"><span class="lbl">깨끗</span><div class="track"><i id="bClean"></i></div></div>
+    <div class="bar" data-k="disc"><span class="lbl">말 듣기</span><div class="track"><i id="bDisc"></i></div></div>
+    <div class="bar wide" data-k="bond"><span class="lbl">친한 정도</span><div class="track"><i id="bBond"></i></div><span class="tier" id="bondTier">낯가림</span></div>
   </div>
 
   <nav class="dock">
@@ -575,7 +651,9 @@ body{
     <button class="act" id="aClean"><svg viewBox="0 0 24 24"><path d="M16.5 3.5 9 11"/><path d="M11 9.5 4.5 16a4 4 0 0 0 4 4l6.5-6.5Z"/><path d="M8 14.5 12 18.5"/></svg>청소</button>
     <button class="act" id="aMed"><svg viewBox="0 0 24 24"><rect x="2.6" y="8.4" width="18.8" height="7.2" rx="3.6" transform="rotate(-40 12 12)"/><path d="M9.1 9.1 14.9 14.9"/></svg>약</button>
     <button class="act" id="aLight"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.9 1.1-.9 1.9H9.3c0-.8-.3-1.4-.9-1.9A6 6 0 0 1 12 3Z"/></svg>불</button>
-    <button class="act" id="aDisc"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v4.5M12 15.6v.2"/></svg>훈육</button>
+    <button class="act" id="aDisc"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M12 8v4.5M12 15.6v.2"/></svg>혼내기</button>
+    <button class="act" id="aDress"><svg viewBox="0 0 24 24"><path d="M4 14 5.5 5l4 3.5L12 3l2.5 5.5 4-3.5L20 14Z"/><path d="M4 14h16v3.5H4Z"/></svg>꾸미기</button>
+    <button class="act" id="aBook"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9 6.7 19.7l1.1-5.9L3.5 9.7l5.9-.8Z"/></svg>기록</button>
   </nav>
 </div>
 
@@ -626,6 +704,22 @@ body{
   <div class="row"><button class="btn ghost" id="gQuit">그만하기</button></div>
 </div></div>
 
+<!-- 꾸미기 시트 -->
+<div class="sheet" id="sheetDress"><div class="panel">
+  <h2>모자 씌우기</h2>
+  <p class="sub" id="dressSub"></p>
+  <div class="choices" id="hatGrid"></div>
+  <div class="row"><button class="btn ghost" data-close>닫기</button></div>
+</div></div>
+
+<!-- 기록 시트 -->
+<div class="sheet" id="sheetBook"><div class="panel">
+  <h2>내 너구리 기록</h2>
+  <p class="sub" id="bookSub"></p>
+  <div id="bookBody"></div>
+  <div class="row"><button class="btn ghost" data-close>닫기</button></div>
+</div></div>
+
 <!-- 정보 시트 -->
 <div class="sheet" id="sheetInfo"><div class="panel">
   <h2>키우는 법</h2>
@@ -633,11 +727,12 @@ body{
   <p><b>너구리를 손으로 쓰다듬어 보세요.</b> 화면 위에서 문지르면 눈을 감고 골골거린다. 쓰다듬을수록 친밀도가 오르고, 친해지면 말투가 존댓말에서 반말로 바뀐다.</p>
   <p>놀기는 넷이다. 어느 쪽 · 간식 찾기 · 따라 하기 · 빠르게 잡기. 잘하면 기분이 많이 오른다.</p>
   <p>배고픔과 행복이 바닥나면 <b>말풍선으로 부른다</b>. 부를 때 챙겨주지 않으면 실수로 쌓인다.</p>
-  <p>똥을 안 치우면 병에 걸린다. 병들면 약을 준다. 오래 두면 죽는다.</p>
-  <p>밤이 되면 잔다. 자는데 불을 켜두면 스트레스를 받는다.</p>
-  <p>이유 없이 부를 때가 있다. 그때 <b>훈육</b>을 눌러야 버릇이 든다. 안 부르는데 혼내면 삐진다.</p>
-  <p>실수와 버릇, 몸무게, 친밀도에 따라 <b>어른 모습이 네 가지</b>로 갈린다.</p>
-  <p>배경 음악과 소리는 오른쪽 위 스피커로 끄고 켠다.</p>
+  <p>똥을 안 치우면 병에 걸린다. 약을 주면 낫는다. <b>너구리는 죽지 않는다.</b> 며칠 안 봐도 그대로 기다린다.</p>
+  <p>밤이 되면 잔다. 자는데 불을 켜두면 눈이 부시다고 한다.</p>
+  <p>이유 없이 부를 때가 있다. 그때 <b>혼내기</b>를 눌러야 말을 잘 듣게 된다. 안 부르는데 혼내면 삐진다.</p>
+  <p>놀이에서 잘하면 <b>별</b>을 받는다. 별을 모으면 왕관·해적 모자·공룡 뿔·파티 고깔이 하나씩 열린다. <b>꾸미기</b>에서 씌워준다.</p>
+  <p>하루가 지날 때마다 방에 물건이 하나씩 늘어난다.</p>
+  <p>소리와 목소리는 오른쪽 위 스피커로 끄고 켠다.</p>
   <p>앱을 닫아도 시간은 흐른다. 자리를 비운 동안에는 천천히 줄어든다.</p>
   <div class="row">
     <button class="btn ghost" data-close>닫기</button>
@@ -685,6 +780,7 @@ function freshPet(gen, best){
     hunger: 4, happy: 4, disc: 0, weight: 5,
     poops: 0, sick: false, sickGmin: 0, doses: 0,
     asleep: false, light: true, bond: 0,
+    stars: 0, starsSeen: 0, hat: null, bestQuick: 0, plays: 0, wins: 0,
     careMiss: 0, meals: 0, snacks: 0,
     dead: false, deathReason: '',
     calling: null, callG: 0,
@@ -692,11 +788,41 @@ function freshPet(gen, best){
     best: best || { gen: 0, days: 0 }
   };
 }
+let storageOK = true;
+function readRaw(k){
+  let v = null;
+  try { v = localStorage.getItem(k); } catch(e){ storageOK = false; }
+  if (v == null){ try { v = sessionStorage.getItem(k); } catch(e){} }
+  return v;
+}
+function writeRaw(k, v){
+  let ok = false;
+  try { localStorage.setItem(k, v); ok = true; } catch(e){ storageOK = false; }
+  try { sessionStorage.setItem(k, v); } catch(e){}     // 로컬 저장이 막혀도 새로고침은 버틴다
+  return ok;
+}
 function load(){
-  try { const r = localStorage.getItem(SAVE_KEY); if (r){ const o = JSON.parse(r); if (o && o.v === 2) return o; } } catch(e){}
+  // 본저장 → 백업 순으로 읽는다. 하나가 깨져도 다른 하나로 산다.
+  for (const k of [SAVE_KEY, SAVE_KEY + '.bak']){
+    const r = readRaw(k);
+    if (!r) continue;
+    try {
+      const o = JSON.parse(r);
+      if (o && o.v === 2 && typeof o.gmin === 'number') return o;
+    } catch(e){}
+  }
   return null;
 }
-function save(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch(e){} }
+let lastSaved = '';
+function save(){
+  let json;
+  try { json = JSON.stringify(S); } catch(e){ return; }
+  if (json === lastSaved) return;
+  // 새 저장을 쓰기 전에 직전 것을 백업으로 남긴다
+  if (lastSaved) writeRaw(SAVE_KEY + '.bak', lastSaved);
+  writeRaw(SAVE_KEY, json);
+  lastSaved = json;
+}
 
 /* ═══════════ 소리 (전부 실시간 합성 — 음원 파일 없음) ═══════════ */
 const SND = (() => {
@@ -876,15 +1002,93 @@ const SND = (() => {
   return api;
 })();
 
+/* ═══════════ 목소리 (기기 내장 음성 합성) ═══════════ */
+const VOICE = (() => {
+  let voice = null, on = true, warmed = false;
+  function pick(){
+    if (!window.speechSynthesis) return;
+    const vs = speechSynthesis.getVoices() || [];
+    const ko = vs.filter(v => (v.lang || '').toLowerCase().indexOf('ko') === 0);
+    voice = ko.find(v => /yuna|여성|female|sora/i.test(v.name)) || ko[0] || null;
+  }
+  if (window.speechSynthesis){
+    pick();
+    speechSynthesis.onvoiceschanged = pick;
+  }
+  return {
+    setOn: function(v){ on = v; if (!v && window.speechSynthesis) speechSynthesis.cancel(); },
+    warm: function(){
+      // iOS 는 사용자가 한 번 만진 뒤에야 말할 수 있다
+      if (warmed || !window.speechSynthesis) return;
+      warmed = true;
+      try {
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0; speechSynthesis.speak(u);
+      } catch(e){}
+      pick();
+    },
+    say: function(text, opt){
+      if (!on || !text || !window.speechSynthesis) return;
+      const t = String(text).replace(/[…]/g, '').replace(/\.\.\./g, '').trim();
+      if (!t) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = 'ko-KR';
+        if (voice) u.voice = voice;
+        u.pitch = (opt && opt.pitch) || 1.75;   // 작은 동물처럼 높게
+        u.rate  = (opt && opt.rate)  || 1.02;
+        u.volume = 1;
+        speechSynthesis.speak(u);
+      } catch(e){}
+    }
+  };
+})();
+
+/* ═══════════ 모자·방 물건 ═══════════ */
+const HATS = [
+  { id:'crown',  ko:'왕관',     need:3  },
+  { id:'pirate', ko:'해적 모자', need:7  },
+  { id:'dino',   ko:'공룡 뿔',   need:12 },
+  { id:'party',  ko:'파티 고깔', need:18 }
+];
+const ROOMS = [
+  { id:'cushion', ko:'쿠션',  day:1 },
+  { id:'plant',   ko:'화분',  day:2 },
+  { id:'frame',   ko:'액자',  day:3 }
+];
+function hatUnlocked(h){ return S.stars >= h.need; }
+function applyDeco(){
+  document.querySelectorAll('.hatItem').forEach(g =>
+    g.style.display = (g.dataset.h === S.hat && S.stage !== 'egg' && !S.dead) ? '' : 'none');
+  const d = ageDays();
+  document.querySelectorAll('.room').forEach(g => {
+    const r = ROOMS.find(x => x.id === g.dataset.r);
+    g.style.display = (r && d >= r.day) ? '' : 'none';
+  });
+}
+function addStar(n){
+  S.stars += n;
+  const el = $('stars');
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  // 새로 열린 모자가 있으면 알린다
+  HATS.forEach(h => {
+    if (S.stars >= h.need && S.starsSeen < h.need){
+      later0(() => { toast('별 ' + h.need + '개! ' + h.ko + '을(를) 받았어요.', 4200); VOICE.say(h.ko + ' 생겼다'); SND.grow(); }, 900);
+    }
+  });
+  S.starsSeen = S.stars;
+}
+function later0(fn, ms){ setTimeout(fn, ms); }
+
 /* ═══════════ 성장 ═══════════ */
-function lifespan(){ return Math.max(5760, LIFE_BASE - S.careMiss * 600); }
+/* 수명 없음 — 너구리는 죽지 않는다. 아이가 자고 일어나도 그대로 있어야 한다. */
 function stageOf(g){
   if (g < HATCH) return 'egg';
   if (g < T_CHILD) return 'baby';
   if (g < T_TEEN) return 'child';
   if (g < T_ADULT) return 'teen';
-  if (g < T_SENIOR) return 'adult';
-  return 'senior';
+  return 'adult';   // 어른이 마지막. 늙지 않고 죽지 않는다.
 }
 function pickForm(){
   if (S.weight >= 42) return 'chubby';
@@ -921,7 +1125,6 @@ function stepOnce(d, offline){
   S.gmin += d;
   if (S.stage === 'egg'){ if (S.gmin >= HATCH) checkGrowth(); return; }
   checkGrowth();
-  if (S.gmin >= lifespan()){ die('age'); return; }
 
   const clock = ((S.gmin + 540) % 1440) / 60;
   const night = (clock >= 23 || clock < 6);
@@ -956,7 +1159,15 @@ function stepOnce(d, offline){
       if (Math.random() < p){ S.sick = true; S.sickGmin = 0; S.doses = 0; }
     }
   }
-  if (S.sick){ S.sickGmin += d; if (!offline && S.sickGmin > 480){ die('sick'); return; } }
+  // 아파도 죽지 않는다. 약을 안 줘도 한참 지나면 스스로 낫는다 (아이가 하는 게임)
+  if (S.sick){
+    S.sickGmin += d;
+    if (S.sickGmin > 600){
+      S.sick = false; S.sickGmin = 0; S.doses = 0;
+      S.happy = Math.max(0, S.happy - 1);
+      if (S.calling === 'medicine') S.calling = null;
+    }
+  }
   updateCall(d, offline);
 }
 function updateCall(d, offline){
@@ -989,8 +1200,10 @@ function handleAway(dtMs){
   const extra = gAway - decay;
   if (extra > 0 && !S.dead){
     S.gmin += extra; checkGrowth();
-    if (S.gmin >= lifespan()) die('age');
   }
+  // 오래 비워도 완전히 바닥나진 않게 — 아이가 열었을 때 울고 있으면 안 된다
+  S.hunger = Math.max(1, S.hunger);
+  S.happy = Math.max(1, S.happy);
   const mins = Math.round(dtMs / 60000);
   let when = mins < 60 ? mins + '분' : (mins < 1440 ? Math.round(mins / 60) + '시간' : Math.round(mins / 1440) + '일');
   let tail;
@@ -1098,9 +1311,10 @@ function layoutRac(){
   racShadow.setAttribute('cx', 200 + racOffsetX);
   const gent = (S.stage === 'adult' || S.stage === 'senior') && S.form === 'gent';
   const scruff = (S.stage === 'adult' || S.stage === 'senior') && S.form === 'scruff';
-  $('decoGent').style.display = gent ? '' : 'none';
+  $('decoGent').style.display = (gent && !S.hat) ? '' : 'none';
   $('decoScruff').style.display = scruff ? '' : 'none';
   racRoot.style.opacity = (S.stage === 'egg' || S.dead) ? 0 : 1;
+  applyDeco();
 }
 
 /* 알 */
@@ -1177,8 +1391,11 @@ function updateCallout(){
   else if (chatterMsg && performance.now() < chatterUntil) msg = chatterMsg;
   if (msg === lastCallout) return;
   lastCallout = msg;
-  if (msg){ calloutEl.textContent = msg; calloutEl.classList.add('on'); }
-  else calloutEl.classList.remove('on');
+  if (msg){
+    calloutEl.textContent = msg;
+    calloutEl.classList.add('on');
+    VOICE.say(msg);                       // 너구리가 직접 말한다
+  } else calloutEl.classList.remove('on');
 }
 
 /* HUD */
@@ -1186,7 +1403,7 @@ function pct(v, m){ return Math.round(Math.max(0, Math.min(1, v / m)) * 100) + '
 let hudSig = '';
 function updateHud(force){
   const sig = [S.stage,S.form,S.name,S.gen,ageDays(),S.weight,S.hunger,S.happy,S.poops,S.disc,S.bond,
-               S.sick?1:0,S.asleep?1:0,S.light?1:0,S.dead?1:0,S.calling].join('|');
+               S.stars,S.hat,S.sick?1:0,S.asleep?1:0,S.light?1:0,S.dead?1:0,S.calling].join('|');
   if (!force && sig === hudSig) return;
   hudSig = sig;
   paintHud();
@@ -1203,6 +1420,8 @@ function paintHud(){
   $('bDisc').style.width   = pct(S.disc, 100);
   $('bBond').style.width   = pct(S.bond, 160);
   $('bondTier').textContent = BOND_KO[bondTier()];
+  $('starCount').textContent = S.stars;
+  applyDeco();
   document.querySelector('[data-k=hunger]').classList.toggle('low', S.hunger <= 1);
   document.querySelector('[data-k=happy]').classList.toggle('low', S.happy <= 1);
   document.querySelector('[data-k=clean]').classList.toggle('low', S.poops >= 3);
@@ -1371,20 +1590,23 @@ function gScore(win){
 function gFinish(){
   const total = game.def.rounds, w = game.wins;
   const score = w / total;
-  let msg;
+  S.plays++;
+  let msg, got = 0;
   if (score >= 0.7){
     S.happy = Math.min(4, S.happy + 2); S.weight = Math.max(1, S.weight - 1); S.bond += 4;
-    msg = '신나게 놀았다. ' + w + '/' + total + '.'; burst('heart', 5); SND.happy();
+    S.wins++; got = 2;
+    msg = '신나게 놀았다. ' + w + '/' + total + '. 별 2개!'; burst('heart', 5); SND.happy();
   } else if (score >= 0.4){
-    S.happy = Math.min(4, S.happy + 1); S.bond += 2;
-    msg = '그럭저럭 놀았다. ' + w + '/' + total + '.';
+    S.happy = Math.min(4, S.happy + 1); S.bond += 2; got = 1;
+    msg = '그럭저럭 놀았다. ' + w + '/' + total + '. 별 1개.';
   } else {
     S.bond += 1;
-    msg = '아쉽다. ' + w + '/' + total + '.'; SND.sad();
+    msg = '아쉽다. ' + w + '/' + total + '. 다음엔 이기자.'; SND.sad();
   }
+  if (got) addStar(got);
   if (S.calling === 'play') S.calling = null;
   chatter(score >= 0.7 ? 'winPlay' : 'afterPlay', 4200);
-  toast(msg, 3200);
+  toast(msg, 3600);
   save(); updateHud(true); updateCallout();
   quitGame();
 }
@@ -1546,11 +1768,12 @@ function rQuick(){
       return;
     }
     const ms = Math.round(performance.now() - t0);
-    const win = ms < 520;
+    const win = ms < 620;
     b.classList.remove('go');
     b.classList.add(win ? 'go' : 'bad');
     b.textContent = ms + 'ms';
-    $('gSub').textContent = ms < 320 ? '엄청 빠르다.' : (win ? '잡았다.' : '조금 늦었다.');
+    if (win && (!S.bestQuick || ms < S.bestQuick)){ S.bestQuick = ms; toast('최고 기록! ' + ms + 'ms', 2600); }
+    $('gSub').textContent = ms < 380 ? '엄청 빠르다!' : (win ? '잡았다.' : '조금 늦었다.');
     gScore(win);
   };
 }
@@ -1691,11 +1914,69 @@ document.querySelectorAll('#sheetPlay .choice').forEach(b =>
   b.onclick = () => { SND.tick(); startPlay(b.dataset.g); });
 $('btnSound').onclick = () => {
   const on = SND.toggle();
+  VOICE.setOn(on);
   $('sndOn').style.display = on ? '' : 'none';
   $('sndOff').style.display = on ? 'none' : '';
   try { localStorage.setItem(SAVE_KEY + '.snd', on ? '1' : '0'); } catch(e){}
   toast(on ? '소리 켬' : '소리 끔', 1600);
+  if (on) VOICE.say('소리 켰다');
 };
+
+/* 꾸미기 */
+$('aDress').onclick = () => {
+  SND.tick();
+  const g = $('hatGrid');
+  const next = HATS.find(h => !hatUnlocked(h));
+  $('dressSub').textContent = next
+    ? ('별을 ' + (next.need - S.stars) + '개 더 모으면 ' + next.ko + '이(가) 열려요.')
+    : '모자를 다 모았어요.';
+  g.innerHTML =
+    '<button class="choice" data-h="">' + hatIcon(null) + '안 씀<small>맨머리</small></button>' +
+    HATS.map(h => {
+      const ok = hatUnlocked(h);
+      return '<button class="choice" data-h="' + h.id + '"' + (ok ? '' : ' disabled') + '>' +
+        hatIcon(h.id) + h.ko + '<small>' + (ok ? '별 ' + h.need + '개 달성' : '별 ' + h.need + '개 필요') + '</small></button>';
+    }).join('');
+  g.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+    if (b.hasAttribute('disabled')) return;
+    S.hat = b.dataset.h || null;
+    SND.happy(); applyDeco(); racPop();
+    const h = HATS.find(x => x.id === S.hat);
+    VOICE.say(h ? (h.ko + ' 썼다') : '벗었다');
+    toast(h ? (h.ko + '을(를) 썼다.') : '모자를 벗었다.', 2200);
+    save(); closeSheet();
+  });
+  openSheet('sheetDress');
+};
+function hatIcon(id){
+  const d = {
+    crown:  '<path d="M3 18 4.5 5 9 10.5 12 3.5l3 7L19.5 5 21 18Z" fill="#ffd166" stroke="#c99a2e"/>',
+    pirate: '<path d="M3.5 15C4.5 6 19.5 6 20.5 15Z" fill="#2b2f36"/><rect x="2" y="15" width="20" height="3.4" rx="1.7" fill="#20242a"/><circle cx="12" cy="11" r="2.6" fill="#efe9dd"/>',
+    dino:   '<path d="M4 18 6 9l3 8Z" fill="#5fb96a" stroke="#3d8a48"/><path d="M9.5 17 12 4l3 12Z" fill="#6fce7b" stroke="#3d8a48"/><path d="M15.5 17 18 9l2 9Z" fill="#5fb96a" stroke="#3d8a48"/>',
+    party:  '<path d="M6 20 12 3l6 17Z" fill="#e05a8c" stroke="#a83566"/><path d="M8.5 14h7M7.5 17.5h9" stroke="#ffe08a" stroke-width="2"/><circle cx="12" cy="2.5" r="2" fill="#ffe08a"/>'
+  }[id] || '<circle cx="12" cy="12" r="8" stroke="#8b8781" fill="none"/><path d="M7 15c1.6-2.4 8.4-2.4 10 0" stroke="#8b8781" fill="none"/>';
+  return '<svg viewBox="0 0 24 24" stroke-width="1.3" stroke-linejoin="round">' + d + '</svg>';
+}
+
+/* 기록 */
+$('aBook').onclick = () => {
+  SND.tick();
+  const owned = HATS.filter(hatUnlocked);
+  $('bookSub').textContent = (S.name || '너구리') + ' · ' + ageDays() + '일째 · ' + S.gen + '세대';
+  $('bookBody').innerHTML =
+    '<div class="statgrid">' +
+    row('모은 별', S.stars + '개') +
+    row('놀이 횟수', S.plays + '번') +
+    row('크게 이긴 판', S.wins + '번') +
+    row('빠르게 잡기 최고', S.bestQuick ? S.bestQuick + 'ms' : '아직 없음') +
+    row('모은 모자', owned.length + ' / ' + HATS.length) +
+    row('친한 정도', BOND_KO[bondTier()]) +
+    row('밥 준 횟수', S.meals + '번') +
+    row('간식 준 횟수', S.snacks + '번') +
+    '</div>';
+  openSheet('sheetBook');
+};
+function row(k, v){ return '<div class="srow"><span>' + k + '</span><b>' + v + '</b></div>'; }
 $('btnInfo').onclick = () => {
   $('iSub').textContent = S.best && S.best.days ? ('최고 기록 ' + S.best.gen + '세대 · ' + S.best.days + '일') : '아직 기록이 없다.';
   openSheet('sheetInfo');
@@ -1749,12 +2030,16 @@ function earTick(){
 (function boot(){
   const saved = load();
   S = saved || freshPet(1, null);
-  if (S.bond === undefined) S.bond = 0;          // 옛 저장본 이어받기
-  if (saved && S.stage !== 'egg' && !S.name && !S.dead) pendingName = true;
+  // 옛 저장본 이어받기 — 없는 항목만 채우고 진행 상황은 그대로 둔다
+  const base = freshPet(S.gen || 1, S.best);
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.dead = false; S.deathReason = '';           // 이제 죽지 않는다. 옛 저장본도 되살린다
+  if (S.stage === 'senior') S.stage = 'adult';
+  if (saved && S.stage !== 'egg' && !S.name) pendingName = true;
 
-  try { if (localStorage.getItem(SAVE_KEY + '.snd') === '0'){ SND.toggle(); $('sndOn').style.display='none'; $('sndOff').style.display=''; } } catch(e){}
-  // iOS 는 첫 터치 뒤에야 소리가 난다
-  const kick = () => { SND.unlock(); document.removeEventListener('pointerdown', kick); };
+  if (readRaw(SAVE_KEY + '.snd') === '0'){ SND.toggle(); VOICE.setOn(false); $('sndOn').style.display='none'; $('sndOff').style.display=''; }
+  // iOS 는 첫 터치 뒤에야 소리와 목소리가 난다
+  const kick = () => { SND.unlock(); VOICE.warm(); document.removeEventListener('pointerdown', kick); };
   document.addEventListener('pointerdown', kick);
 
   const now = Date.now();
@@ -1805,14 +2090,18 @@ function earTick(){
 
     chatterTick();
     updateHud(); updateCallout();
-    if (t - lastSave > 5000){ lastSave = t; save(); }
+    if (t - lastSave > 2500){ lastSave = t; save(); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  // 저장 기회를 최대한 많이 잡는다 — 아이가 앱을 어떻게 끄든 남아야 한다
+  document.addEventListener('visibilitychange', save);
   window.addEventListener('pagehide', save);
   window.addEventListener('beforeunload', save);
+  window.addEventListener('blur', save);
+  document.addEventListener('pointerup', save);
+  save();
 })();
 </script>
 </body>
